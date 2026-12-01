@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -203,7 +204,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 visible: root.showIcon
                 name: running.value ? "timer" : "timer"
                 color: root.accentColor
@@ -242,7 +243,7 @@ PluginComponent {
         Column {
             spacing: 2
 
-            DankIcon {
+            DIcon {
                 visible: root.showIcon
                 name: running.value ? "timer" : "timer"
                 color: root.accentColor
@@ -306,7 +307,7 @@ PluginComponent {
                                 color: Qt.rgba(root.accentColor.r, root.accentColor.g, root.accentColor.b, 0.16)
                                 anchors.verticalCenter: parent.verticalCenter
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: "timer"
                                     size: 24
@@ -345,7 +346,7 @@ PluginComponent {
 
                             readonly property real actionWidth: (width - spacing * 2) / 3
 
-                            DankButton {
+                            DButton {
                                 width: controlsRow.actionWidth
                                 height: 40
                                 text: root.primaryActionText()
@@ -353,7 +354,7 @@ PluginComponent {
                                 onClicked: root.primaryAction()
                             }
 
-                            DankButton {
+                            DButton {
                                 width: controlsRow.actionWidth
                                 height: 40
                                 text: "Lap"
@@ -363,7 +364,7 @@ PluginComponent {
                                 onClicked: root.addLap()
                             }
 
-                            DankButton {
+                            DButton {
                                 width: controlsRow.actionWidth
                                 height: 40
                                 text: "Reset"
@@ -381,7 +382,7 @@ PluginComponent {
 
                             readonly property real actionWidth: (width - spacing) / 2
 
-                            DankButton {
+                            DButton {
                                 width: secondaryRow.actionWidth
                                 height: 36
                                 text: copiedPulse.running ? "Copied" : "Copy Time"
@@ -389,7 +390,7 @@ PluginComponent {
                                 onClicked: root.copyCurrentTime()
                             }
 
-                            DankButton {
+                            DButton {
                                 width: secondaryRow.actionWidth
                                 height: 36
                                 text: "Clear Laps"
